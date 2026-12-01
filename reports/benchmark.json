@@ -1,0 +1,101 @@
+{
+  "machine": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "logical_cpus": 2,
+    "python": "3.13.18",
+    "os": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39"
+  },
+  "api_single_sequential": {
+    "client_ms": {
+      "n": 2000,
+      "mean": 2.045,
+      "p50": 1.829,
+      "p95": 3.164,
+      "p99": 5.472,
+      "max": 51.695
+    },
+    "server_ms": {
+      "n": 2000,
+      "mean": 1.122,
+      "p50": 1.016,
+      "p95": 1.792,
+      "p99": 2.91,
+      "max": 5.735
+    },
+    "rps": 489.1
+  },
+  "api_batch_100": {
+    "client_ms": {
+      "n": 200,
+      "mean": 27.726,
+      "p50": 25.473,
+      "p95": 36.728,
+      "p99": 49.015,
+      "max": 85.556
+    },
+    "rows_per_s": 3606.7
+  },
+  "api_concurrent": {
+    "threads": 8,
+    "client_ms": {
+      "n": 2000,
+      "mean": 12.16,
+      "p50": 11.266,
+      "p95": 18.199,
+      "p99": 34.26,
+      "max": 83.373
+    },
+    "rps": 644.5
+  },
+  "server_metrics_snapshot": {
+    "requests": 4300,
+    "predictions": 24100,
+    "validation_errors": 0,
+    "server_errors": 0,
+    "fallback_predictions": 0,
+    "rows_with_warnings": 85,
+    "uptime_s": 13.0,
+    "latency_ms": {
+      "p50": 4.922,
+      "p95": 22.626,
+      "p99": 29.247
+    }
+  },
+  "model_inprocess_single_ms": {
+    "pipeline_path": {
+      "n": 1000,
+      "mean": 11.146,
+      "p50": 10.516,
+      "p95": 13.75,
+      "p99": 17.842,
+      "max": 126.558
+    },
+    "fast_path": {
+      "n": 1000,
+      "mean": 0.187,
+      "p50": 0.178,
+      "p95": 0.272,
+      "p99": 0.393,
+      "max": 1.092
+    }
+  },
+  "batch_vectorised_throughput": {
+    "1000": {
+      "best_s": 0.0173,
+      "rows_per_s": 57768.0
+    },
+    "10000": {
+      "best_s": 0.0971,
+      "rows_per_s": 102962.0
+    },
+    "100000": {
+      "best_s": 0.9413,
+      "rows_per_s": 106234.0
+    }
+  },
+  "batch_cli_100k_end_to_end": {
+    "wall_s_incl_python_startup": 3.374,
+    "cli_reported_s": 2.8754,
+    "rows_per_s": 34777.8
+  }
+}

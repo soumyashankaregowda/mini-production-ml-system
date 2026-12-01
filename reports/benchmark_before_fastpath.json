@@ -1,0 +1,91 @@
+{
+  "machine": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "logical_cpus": 2,
+    "python": "3.13.18",
+    "os": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39"
+  },
+  "api_single_sequential": {
+    "client_ms": {
+      "n": 2000,
+      "mean": 18.308,
+      "p50": 17.578,
+      "p95": 23.85,
+      "p99": 29.185,
+      "max": 100.449
+    },
+    "server_ms": {
+      "n": 2000,
+      "mean": 16.87,
+      "p50": 16.182,
+      "p95": 22.172,
+      "p99": 27.29,
+      "max": 98.804
+    },
+    "rps": 54.6
+  },
+  "api_batch_100": {
+    "client_ms": {
+      "n": 200,
+      "mean": 30.573,
+      "p50": 28.163,
+      "p95": 42.486,
+      "p99": 64.773,
+      "max": 73.06
+    },
+    "rows_per_s": 3270.8
+  },
+  "api_concurrent": {
+    "threads": 8,
+    "client_ms": {
+      "n": 2000,
+      "mean": 178.141,
+      "p50": 175.41,
+      "p95": 258.73,
+      "p99": 308.21,
+      "max": 398.501
+    },
+    "rps": 44.6
+  },
+  "server_metrics_snapshot": {
+    "requests": 4300,
+    "predictions": 24100,
+    "validation_errors": 0,
+    "server_errors": 0,
+    "fallback_predictions": 0,
+    "rows_with_warnings": 85,
+    "uptime_s": 89.6,
+    "latency_ms": {
+      "p50": 25.616,
+      "p95": 212.19,
+      "p99": 264.227
+    }
+  },
+  "model_inprocess_single_ms": {
+    "n": 1000,
+    "mean": 8.281,
+    "p50": 7.888,
+    "p95": 11.347,
+    "p99": 13.471,
+    "max": 114.234
+  },
+  "batch_vectorised_throughput": {
+    "1000": {
+      "best_s": 0.0184,
+      "rows_per_s": 54242.0
+    },
+    "10000": {
+      "best_s": 0.0966,
+      "rows_per_s": 103532.0
+    },
+    "100000": {
+      "best_s": 0.9419,
+      "rows_per_s": 106170.0
+    }
+  },
+  "batch_cli_100k_end_to_end": {
+    "wall_s_incl_python_startup": 3.83,
+    "cli_reported_s": 3.233,
+    "rows_per_s": 30930.7
+  }
+}

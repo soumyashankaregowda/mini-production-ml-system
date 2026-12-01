@@ -1,0 +1,145 @@
+[
+  {
+    "case": "Valid payload",
+    "http": 200,
+    "outcome": "scored p=0.668 via primary",
+    "warnings": []
+  },
+  {
+    "case": "Missing TotalCharges (optional)",
+    "http": 200,
+    "outcome": "scored p=0.479 via primary",
+    "warnings": [
+      "missing:TotalCharges(imputed)"
+    ]
+  },
+  {
+    "case": "Missing 10 optional categoricals",
+    "http": 200,
+    "outcome": "scored p=0.763 via primary",
+    "warnings": [
+      "missing:gender(imputed)",
+      "missing:Partner(imputed)",
+      "missing:Dependents(imputed)",
+      "missing:PhoneService(imputed)",
+      "missing:MultipleLines(imputed)",
+      "missing:InternetService(imputed)",
+      "missing:OnlineSecurity(imputed)",
+      "missing:OnlineBackup(imputed)",
+      "missing:DeviceProtection(imputed)",
+      "missing:TechSupport(imputed)"
+    ]
+  },
+  {
+    "case": "Null value in categorical",
+    "http": 200,
+    "outcome": "scored p=0.786 via primary",
+    "warnings": [
+      "missing:InternetService(imputed)"
+    ]
+  },
+  {
+    "case": "Unseen category PaymentMethod='Crypto'",
+    "http": 200,
+    "outcome": "scored p=0.615 via primary",
+    "warnings": [
+      "unseen_category:PaymentMethod=Crypto"
+    ]
+  },
+  {
+    "case": "Unseen category Contract='Weekly'",
+    "http": 200,
+    "outcome": "scored p=0.202 via primary",
+    "warnings": [
+      "unseen_category:Contract=Weekly"
+    ]
+  },
+  {
+    "case": "Outlier MonthlyCharges=5000 (in bounds)",
+    "http": 200,
+    "outcome": "scored p=0.700 via primary",
+    "warnings": [
+      "out_of_training_range:MonthlyCharges=5000"
+    ]
+  },
+  {
+    "case": "Outlier tenure=500 (in bounds)",
+    "http": 200,
+    "outcome": "scored p=0.400 via primary",
+    "warnings": [
+      "out_of_training_range:tenure=500"
+    ]
+  },
+  {
+    "case": "Impossible tenure=-3",
+    "http": 422,
+    "outcome": "rejected: tenure: Input should be greater than or equal to 0",
+    "warnings": []
+  },
+  {
+    "case": "Impossible tenure=100000",
+    "http": 422,
+    "outcome": "rejected: tenure: Input should be less than or equal to 600",
+    "warnings": []
+  },
+  {
+    "case": "Wrong type tenure='twelve'",
+    "http": 422,
+    "outcome": "rejected: tenure: Input should be a valid integer, unable to parse string as an integer",
+    "warnings": []
+  },
+  {
+    "case": "Numeric string tenure='12' (coerced)",
+    "http": 200,
+    "outcome": "scored p=0.422 via primary",
+    "warnings": []
+  },
+  {
+    "case": "Missing critical field Contract",
+    "http": 422,
+    "outcome": "rejected: Contract: Field required",
+    "warnings": []
+  },
+  {
+    "case": "Unknown extra field",
+    "http": 422,
+    "outcome": "rejected: discount_code: Extra inputs are not permitted",
+    "warnings": []
+  },
+  {
+    "case": "SeniorCitizen=2",
+    "http": 422,
+    "outcome": "rejected: SeniorCitizen: Input should be 0 or 1",
+    "warnings": []
+  },
+  {
+    "case": "Empty JSON object",
+    "http": 422,
+    "outcome": "rejected: tenure: Field required; MonthlyCharges: Field required; Contract: Field required",
+    "warnings": []
+  },
+  {
+    "case": "Malformed JSON body",
+    "http": 422,
+    "outcome": "rejected: invalid JSON",
+    "warnings": []
+  },
+  {
+    "case": "Primary model crashes",
+    "http": 200,
+    "outcome": "scored p=0.811 via fallback_logreg (health=degraded)",
+    "warnings": []
+  },
+  {
+    "case": "Primary + fallback crash",
+    "http": 200,
+    "outcome": "scored p=0.850 via heuristic (health=degraded)",
+    "warnings": []
+  },
+  {
+    "case": "Primary artifact missing at startup",
+    "http": 200,
+    "outcome": "scored p=0.811 via fallback_logreg (health=degraded)",
+    "warnings": []
+  }
+]
