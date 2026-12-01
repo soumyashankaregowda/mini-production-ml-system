@@ -1,4 +1,4 @@
-# Mini Production ML System — Telco Customer Churn
+# Mini Production ML System - Telco Customer Churn
 
 End-to-end production ML system for **customer churn prediction** (BITS Pilani WILP · ML Model Engineering assignment, Option A).
 It covers leak-free preprocessing, baselines vs. LightGBM, artifact serialization, an **online FastAPI service** *and* a **batch CLI**,
@@ -126,8 +126,8 @@ mini-production-ml-system/
 
 ## 6. Key design decisions
 
-* **Leakage control** — split first; every stateful transform sits inside an sklearn `Pipeline` fitted on train only
+* **Leakage control** - split first; every stateful transform sits inside an sklearn `Pipeline` fitted on train only
   (enforced by `tests/test_inference.py::test_preprocessor_fitted_on_train_only`).
-* **Imbalance** — decision threshold tuned on validation (max recall s.t. precision ≥ 0.50); class-weighted loss evaluated as an ablation.
-* **One feature contract** — training, API and batch share `config.py` and the same serialized pipeline; parity tests guard train/serve skew.
-* **Graceful degradation** — LightGBM → logistic regression → heuristic rule; every response states `model_used`.
+* **Imbalance** - decision threshold tuned on validation (max recall s.t. precision ≥ 0.50); class-weighted loss evaluated as an ablation.
+* **One feature contract** - training, API and batch share `config.py` and the same serialized pipeline; parity tests guard train/serve skew.
+* **Graceful degradation** - LightGBM → logistic regression → heuristic rule; every response states `model_used`.
