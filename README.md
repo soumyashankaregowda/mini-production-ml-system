@@ -6,7 +6,7 @@ empirical latency/throughput profiling, robustness testing, graceful fallback an
 
 | Item | Value |
 |---|---|
-| Dataset | IBM Telco Customer Churn (7,043 customers, 26.5 % churn) — public, auto-downloaded |
+| Dataset | IBM Telco Customer Churn (7,043 customers, 26.5 % churn) - public, auto-downloaded |
 | Production model | LightGBM + validation-tuned decision threshold (0.244) |
 | Test PR-AUC | **0.648** (95 % CI 0.594–0.698) vs. 0.265 prior · 0.553 heuristic |
 | Recall @ Precision ≥ 0.50 | **0.813** |
@@ -95,7 +95,7 @@ Rebuild the PDF report from the generated results:
 ```bash
 python reports/make_figures.py
 python reports/build_report.py --name "Soumya Shankaregowda" --student-id 2025em1200067 \
-    --repo https://github.com/<user>/mini-production-ml-system
+    --repo https://github.com/soumyashankaregowda/mini-production-ml-system
 ```
 
 ## 5. Repository layout
