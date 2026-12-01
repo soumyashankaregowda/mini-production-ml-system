@@ -94,7 +94,7 @@ Rebuild the PDF report from the generated results:
 
 ```bash
 python reports/make_figures.py
-python reports/build_report.py --name "Full Name" --student-id 2024XX00000 \
+python reports/build_report.py --name "Soumya Shankaregowda" --student-id 2025em1200067 \
     --repo https://github.com/<user>/mini-production-ml-system
 ```
 
